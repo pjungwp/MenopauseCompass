@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const sets = {
-  patient: ['coast', 'swimming', 'cycling', 'dancing', 'pottery', 'kayak'],
+  patient: ['coast', 'garden', 'hiking', 'duet', 'tennis', 'kite'],
   academy: ['study', 'flashcards', 'listening', 'exam', 'teaching', 'consult']
 };
 

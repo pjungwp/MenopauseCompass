@@ -1,3 +1,4 @@
+import { TopicArt } from './TopicArt';
 import { useMemo } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Copy, ClipboardList, Lightbulb, Siren, Share2 } from 'lucide-react';
@@ -34,9 +35,7 @@ export function LearnDashboard() {
         {topics.map((t) => (
           <li key={t.id}>
             <Link to={`/learn/topic/${t.slug}`} className="card-link flex h-full gap-3 p-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-sage text-teal">
-                <TopicIcon name={t.icon} />
-              </span>
+              <TopicArt topic={t} />
               <span className="min-w-0">
                 <span className="block text-[16px] font-semibold">{t.title}</span>
                 <span className="mt-0.5 block text-[14px] text-slate">{t.blurb}</span>

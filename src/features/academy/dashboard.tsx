@@ -1,3 +1,4 @@
+import { RotatingArt } from '@/components/ui/RotatingArt';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BookOpenCheck, ListChecks, Bot, BadgeCheck, ArrowRight, Play, Sparkles, AlertTriangle, LineChart, CalendarClock } from 'lucide-react';
@@ -47,15 +48,19 @@ export function AcademyDashboard() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-[22px] font-bold sm:text-[28px]">{isNew ? 'Welcome to MSCP Academy' : 'Welcome back'}</h1>
+      <div className="study-intro">
+        <div>
+          <p className="eyebrow">Clinician study guide</p>
+          <h1>{isNew ? 'MSCP Academy' : 'Welcome back'}</h1>
         <p className="meta">
           {lastSession ? <>Last studied {relativeDay(lastSession.completedAt!)}</> : 'Independent study resource · progress stays on this device'}
         </p>
+        </div>
+        <RotatingArt audience="academy" />
       </div>
 
       {/* Primary actions */}
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="study-actions mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <Link to={continueHref} className="card-link flex min-h-[96px] items-center gap-4 p-4 sm:col-span-2 xl:col-span-1" style={{ background: 'var(--ink)', borderColor: 'var(--ink)' }}>
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[rgba(255,255,255,0.12)] text-white">
             {active ? <Play size={22} aria-hidden /> : <BookOpenCheck size={22} aria-hidden />}

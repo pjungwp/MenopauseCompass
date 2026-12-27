@@ -30,7 +30,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png}', '**/inter-latin-*.woff2'],
+        globPatterns: ['**/*.{js,css,html,svg,png}', 'art/*.webp', '**/inter-latin-*.woff2'],
         navigateFallback: '/index.html',
         // app-skins art and fonts load only when a Look is chosen: keep them out of the precache, cache on first use
         globIgnores: ['**/*-wide-*', '**/*-tall-*', '**/elegant-*', '**/editorial-*', '**/playful-*', '**/pop-*', '**/cormorant-*', '**/playfair-*', '**/fredoka-*', '**/anton-*'],

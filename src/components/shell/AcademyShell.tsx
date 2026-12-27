@@ -70,7 +70,7 @@ export function AcademyShell() {
           </Link>
           <span className="text-[16px] font-bold text-ink sm:hidden">Academy</span>
           {!inSession && (
-            <div className="ml-4 hidden max-w-[460px] flex-1 md:block">
+            <div className="ml-4 hidden min-w-0 max-w-[460px] flex-1 md:block">
               <SearchBox size="md" label="Search the academy" placeholder="Search topics, drugs, thresholds…" suggest={suggestAcademy} submitPath={(q) => `/academy/review?q=${encodeURIComponent(q)}`} />
             </div>
           )}

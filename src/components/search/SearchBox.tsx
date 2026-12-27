@@ -66,7 +66,7 @@ export function SearchBox({
     if (q.trim()) go(submitPath(q.trim()));
   };
 
-  const h = size === 'lg' ? 'h-[52px] text-[16px]' : 'h-[44px] text-[15px]';
+  const h = size === 'lg' ? 'h-[52px] text-[16px]' : 'h-[48px] text-[15px]';
   const showList = open && items.length > 0;
 
   return (
@@ -113,6 +113,7 @@ export function SearchBox({
                 e.preventDefault();
                 setActive((a) => Math.max(a - 1, -1));
               } else if (e.key === 'Escape') {
+                if (showList) e.preventDefault();
                 setOpen(false);
                 setActive(-1);
               }

@@ -6,6 +6,7 @@ import { ToastProvider } from './components/ui/Toast';
 import '@fontsource-variable/inter';
 import 'app-skins/skins.css';
 import './styles/index.css';
+import './styles/compass.css';
 import { applyLook, getLook } from './lib/look';
 
 // re-apply a saved Look before the first render (no flash of the default colours)

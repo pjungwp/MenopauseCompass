@@ -1,0 +1,147 @@
+/* The guide and study areas share typography and painted topic markers. */
+:root:not([data-skin]) { --ivory:#fcf9f2; --line:#e1ddd2; --terra:#a74528; --teal:#09665f; --radius-card:18px }
+:root:not([data-skin]) [data-audience="patient"],:root:not([data-skin])[data-audience="patient"] {--page:var(--ivory)}
+:root:not([data-skin]) header {background:#fffdf8f7!important}
+:root:not([data-skin]) a[aria-label="Menopause Compass home"] span span {color:var(--terra)}
+header nav a,header button,header a {min-height:44px}
+.compass-home {padding-top:clamp(22px,3.5vw,50px)}
+.guide-hero {display:grid;grid-template-columns:1.08fr 1fr;column-gap:5%;align-items:center}
+.guide-hero>* ,.guide-start>* {min-width:0}
+.guide-picture {width:100%;height:auto;aspect-ratio:1.38;object-fit:cover;object-position:50% 34%;border-radius:50% 50% 22px 22px / 64% 64% 22px 22px;grid-area:1/2/3/3}
+.guide-intro {align-self:end}
+.guide-search {margin-top:22px;align-self:start}
+.guide-search form>div {border-radius:16px;min-height:58px;border-color:var(--teal);box-shadow:0 4px 16px #133c3610}
+.guide-search form button {min-height:44px!important}
+.guide-search form button[type=submit] {display:inline-flex;border-radius:11px}
+.guide-search input {font-size:16px}
+.guide-search li[role=option] {min-height:44px}
+.guide-intro .eyebrow,.study-intro .eyebrow {display:flex;align-items:center;gap:11px;letter-spacing:.16em;color:var(--teal);font-weight:700}
+.guide-intro .eyebrow:before,.study-intro .eyebrow:before {content:'';width:30px;border-top:2px solid var(--terra-ui)}
+.guide-hero h1,.study-intro h1 {font:400 clamp(44px,5.1vw,65px)/1.01 Georgia,serif;letter-spacing:-.054em;margin:14px 0}
+.guide-hero em {display:block;color:var(--terra)}
+.guide-caption {font-size:17px;line-height:1.48;color:var(--slate);max-width:46ch}
+.visit-link,.all-topics {display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:650;min-height:44px}
+.visit-link {margin-top:12px}
+.topic-art {width:68px;aspect-ratio:1;display:block;background-size:300% 200%;flex:none;border-radius:14px;align-self:center}
+.visit-link .topic-art {width:38px}
+.guide-topics {margin-top:32px}
+.compass-home h2 {font:400 32px/1.2 Georgia,serif;letter-spacing:-.035em}
+.topic-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:12px}
+.topic-choice {display:flex;align-items:center;gap:14px;padding:17px 14px;height:100%}
+.topic-choice strong {display:block;font-size:16px;line-height:1.32;font-weight:650}
+.topic-choice>svg {display:none;flex:none;margin-left:auto;color:var(--teal)}
+.topic-blurb {display:block;font-size:14px;line-height:1.42;margin-top:5px;color:var(--slate)}
+:root:not([data-skin]) .topic-art {mix-blend-mode:multiply}
+:root:not([data-skin]) .topic-choice {background:#fffdf9}
+:root:not([data-skin]) .topic-choice:hover {background:#f1f6ec}
+.guide-list .topic-choice,.guide-list .topic-choices {border:0;background:none;margin:0;gap:0}
+.guide-list .topic-choice {border-radius:0;border-top:1px solid var(--line);gap:16px;padding:9px 4px}
+.guide-list .topic-choice>svg {display:block}
+.guide-list .topic-art {width:52px}
+.guide-list .topic-choices {grid-template-columns:1fr;margin-top:8px}
+.guide-list .topic-blurb {display:none}
+.guide-list .guide-hero {display:flex;flex-direction:column;align-items:stretch}
+.guide-list .guide-search,.guide-list .guide-intro {width:100%}
+.guide-list .guide-picture {order:-1;aspect-ratio:2.65;border-radius:26px;object-position:50% 30%;margin-bottom:22px}
+.guide-list h1 {font-size:clamp(37px,4.1vw,54px)}
+.guide-list em {display:inline}
+.guide-list .guide-topics {margin-top:0}
+.guide-list .guide-start {display:grid;grid-template-columns:1.16fr 1fr;gap:6%}
+.study-intro {display:flex;align-items:center;justify-content:space-between;background:var(--sage);padding:20px 4%;gap:14px;border-radius:22px}
+.study-intro img {width:clamp(140px,23%,250px);aspect-ratio:1.35;object-fit:cover;object-position:50% 30%;border-radius:100px 100px 18px 18px}
+.study-intro h1 {font-size:clamp(38px,4vw,56px)}
+.study-actions .card-link {border-radius:18px}
+.study-actions button {background:var(--terra-soft)}
+@media(max-width:960px){
+ .topic-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-hero {column-gap:3%}
+ .guide-picture {aspect-ratio:1.1}
+ .guide-caption {font-size:16px}
+ .guide-list .guide-start {gap:4%}
+ .guide-list .guide-picture {aspect-ratio:2}
+}
+@media(max-width:720px){
+ .guide-hero {grid-template-columns:minmax(0,1fr) 32%;gap:14px 8px}
+ .guide-picture {grid-area:1/2;width:100%;border-radius:60px 60px 14px 14px;aspect-ratio:1.08}
+ .guide-intro {align-self:center}
+ .guide-hero h1,.guide-list h1 {font-size:clamp(29px,6vw,42px);margin:10px 0 0}
+ .guide-hero .eyebrow {font-size:11px;letter-spacing:.1em}
+ .guide-caption {display:none}
+ .guide-search {grid-column:1/-1;margin-top:0}
+ .guide-topics {margin-top:18px}
+ .guide-list .guide-start {display:block}
+ .guide-list .guide-picture {aspect-ratio:3;margin-bottom:0;border-radius:18px}
+ .guide-list .guide-topics {margin-top:12px}
+ .guide-grid .topic-choice {flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
+ .guide-grid .topic-art {align-self:flex-start;width:54px}
+ .guide-grid .visit-link .topic-art {width:38px}
+ .topic-blurb {display:none}
+ .topic-choices {gap:9px;margin-top:6px}
+ .compass-home h2 {font-size:26px}
+ .study-intro {padding:16px}
+ .study-intro img {width:28%;aspect-ratio:.8}
+ .study-intro h1 {font-size:32px}
+ .study-intro .eyebrow {letter-spacing:.04em;font-size:11px}
+}
+@media(max-width:480px){
+ .guide-search form button[type=submit]{display:none}
+ .guide-search form>div {min-height:52px}
+ .guide-search input {padding:0 8px}
+ .guide-hero h1 {font-size:clamp(27px,7.25vw,34px)}
+ .guide-grid .topic-choice strong {font-size:15px}
+ .all-topics {font-size:14px;gap:4px}
+}
+/* Keep the primary study action in view even with the review banner. */
+.study-intro {padding:10px 24px}
+.study-intro h1 {font-size:38px;margin:4px 0}
+.study-intro img {width:112px;aspect-ratio:1;object-position:center;border-radius:50% 50% 12px 12px}
+@media(max-width:760px){
+ .study-intro {padding:10px 12px;gap:6px}
+ .study-intro img {width:23%}
+ .study-intro h1 {font-size:clamp(23px,6.8vw,30px)}
+ .study-intro .eyebrow {display:none}
+ .study-intro .meta {font-size:13px}
+}
+@media(max-width:480px){
+ .compass-home {padding-top:14px}
+ .guide-grid .guide-picture {height:76px;object-position:50% 25%}
+ .guide-grid .guide-hero {row-gap:10px}
+ .guide-grid .eyebrow {display:none}
+ .guide-grid .guide-hero h1 {margin:0}
+}
+@media(min-width:768px) and (max-width:1150px) {
+ header button[aria-label="Download the app"] span,header button[aria-label="Share this page"] span{display:none}
+}
+header nav[aria-label="Audience"] a,header form button {min-height:44px!important}
+header button,header a[aria-label="Menopause Compass home"] {min-width:44px;flex-shrink:0}
+header a[aria-label="Menopause Compass home"] {flex-shrink:1}
+header a[aria-label="Menopause Compass home"] svg {flex:none}
+@media(max-width:389px){
+ header>div:first-child {gap:4px;padding-inline:10px}
+ header a[aria-label="Menopause Compass home"] {gap:4px}
+ header a[aria-label="Menopause Compass home"]>span {font-size:14px;line-height:1.15}
+ header>div:first-child>.ml-auto {gap:0}
+}
+@media(max-width:359px){
+ header>div:first-child {padding-inline:6px}
+ header a[aria-label="Menopause Compass home"]>span {font-size:13px}
+}
+header form button[type=submit] {min-height:44px!important}
+[data-audience="academy"] header .flex-1 {min-width:0}
+[data-audience="academy"] header a[href="/academy"] {align-content:center;white-space:nowrap}
+@media(min-width:768px) and (max-width:920px){
+ [data-audience="academy"] header form button[type=submit]{display:none}
+ [data-audience="academy"] header .ml-4 {margin-left:0}
+}
+@media(min-width:761px) {
+ .container-academy:has(.study-intro) {padding-top:12px}
+ .study-intro {padding-block:6px}
+ .study-actions {margin-top:12px}
+}
+.guide-list .guide-picture {aspect-ratio:1.85;object-position:50% 30%}
+@media(max-width:720px) {
+ .guide-list .guide-picture {aspect-ratio:2.25}
+}
+.guide-picture[src$="swimming.webp"] {object-position:25% 20%}
+.guide-picture[src$="dancing.webp"] {object-position:50% 5%}
+.guide-picture[src$="pottery.webp"] {object-position:50% 18%}

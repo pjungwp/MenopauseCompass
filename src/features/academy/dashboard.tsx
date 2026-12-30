@@ -1,7 +1,7 @@
-import { RotatingArt } from '@/components/ui/RotatingArt';
+import { HeroArt } from '@/components/ui/HeroArt';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { BookOpenCheck, ListChecks, Bot, BadgeCheck, ArrowRight, Play, Sparkles, AlertTriangle, LineChart, CalendarClock } from 'lucide-react';
+import { BookOpenCheck, ListChecks, ArrowRight, Play, AlertTriangle, CalendarClock } from 'lucide-react';
 import { modules, moduleById, questions, certification, isCertificationStale, CONTENT_RELEASE } from '@/content';
 import { ALLOW_DEMO_MODE } from '@/config';
 import { DEFAULT_CONFIG, moduleStats, weakModuleIds } from '@/lib/quiz';
@@ -47,74 +47,69 @@ export function AcademyDashboard() {
       : 'A one-minute review, then test yourself';
 
   return (
-    <div className="page-pad container-academy py-5 sm:py-6">
-      <div className="study-intro">
-        <div>
-          <p className="eyebrow">Clinician study guide</p>
-          <h1>{isNew ? 'MSCP Academy' : 'Welcome back'}</h1>
-        <p className="meta">
-          {lastSession ? <>Last studied {relativeDay(lastSession.completedAt!)}</> : 'Independent study resource · progress stays on this device'}
-        </p>
-        </div>
-        <RotatingArt audience="academy" />
-      </div>
-
-      {/* Primary actions */}
-      <div className="study-actions mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-        <Link to={continueHref} className="card-link flex min-h-[96px] items-center gap-4 p-4 sm:col-span-2 xl:col-span-1" style={{ background: 'var(--ink)', borderColor: 'var(--ink)' }}>
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[rgba(255,255,255,0.12)] text-white">
-            {active ? <Play size={22} aria-hidden /> : <BookOpenCheck size={22} aria-hidden />}
-          </span>
-          <span className="min-w-0 flex-1 text-white">
-            <span className="block text-[17px] font-semibold leading-snug">{continueTitle}</span>
-            <span className="mt-0.5 block text-[14px] opacity-80">{continueSub}</span>
-          </span>
-          <ArrowRight size={20} className="shrink-0 text-white" aria-hidden />
-        </Link>
-        <button type="button" onClick={quickStart} disabled={starting} className="card-link flex min-h-[96px] items-center gap-3 p-4 text-left">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-soft text-teal"><ListChecks size={22} aria-hidden /></span>
-          <span className="min-w-0">
-            <span className="block text-[16px] font-semibold">{starting ? 'Starting…' : 'Start 10 questions'}</span>
-            <span className="block text-[13px] text-slate">{verified >= 10 ? 'Mixed topics · tutor mode' : 'Demo set · unscored drafts'}</span>
-          </span>
-        </button>
-        <Link to="/academy/certification" className="card-link flex min-h-[96px] items-center gap-3 p-4">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-lavender text-teal"><CalendarClock size={22} aria-hidden /></span>
-          <span className="min-w-0">
-            <span className="block text-[16px] font-semibold">Next exam window</span>
-            <span className="block text-[13px] text-slate">
-              {isCertificationStale() ? 'Check the official site' : nextWindowText()}
-            </span>
-          </span>
-        </Link>
-      </div>
-
-      {/* Module shortcuts */}
-      <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {[
-          { to: '/academy/certification', icon: BadgeCheck, title: 'Certification', sub: 'Steps & official links' },
-          { to: '/academy/review', icon: BookOpenCheck, title: 'Quick Review', sub: '10 high-yield modules' },
-          { to: '/academy/practice/setup', icon: ListChecks, title: 'Practice', sub: `${questions.length} items · ${verified} verified` },
-          { to: '/academy/ai-toolkit', icon: Bot, title: 'AI Toolkit', sub: 'PROVE study prompts' }
-        ].map((t) => (
-          <li key={t.to}>
-            <Link to={t.to} className="card-link flex h-full items-center gap-3 p-3.5">
-              <t.icon size={20} className="shrink-0 text-teal" aria-hidden />
-              <span className="min-w-0">
-                <span className="block text-[15px] font-semibold">{t.title}</span>
-                <span className="block truncate text-[13px] text-slate">{t.sub}</span>
+    <div className="compass-landing">
+      <section className="hero hero-academy" aria-labelledby="academy-h">
+        <HeroArt audience="academy" />
+        <div className="hero-text">
+          <h1 id="academy-h">{isNew ? 'MSCP Academy' : 'Welcome back'}</h1>
+          <p className="hero-lede">
+            {lastSession ? <>Last studied {relativeDay(lastSession.completedAt!)}.</> : 'An independent study resource. Your progress stays on this device.'}
+          </p>
+          <div className="hero-actions">
+            <Link to={continueHref} className="hero-primary">
+              {active ? <Play size={22} className="shrink-0" aria-hidden /> : <BookOpenCheck size={22} className="shrink-0" aria-hidden />}
+              <span className="min-w-0 flex-1">
+                <strong>{continueTitle}</strong>
+                <span>{continueSub}</span>
               </span>
+              <ArrowRight size={20} className="shrink-0" aria-hidden />
             </Link>
-          </li>
-        ))}
-      </ul>
+            <button type="button" onClick={quickStart} disabled={starting} className="hero-secondary">
+              <ListChecks size={22} className="shrink-0" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <strong>{starting ? 'Starting…' : 'Start 10 questions'}</strong>
+                <span>{verified >= 10 ? 'Mixed topics, tutor mode' : 'Demo set, unscored drafts'}</span>
+              </span>
+            </button>
+          </div>
+          <Link to="/academy/certification" className="hero-link">
+            <CalendarClock size={18} className="shrink-0" aria-hidden /> Next exam window: {isCertificationStale() ? 'check the official site' : nextWindowText()}
+          </Link>
+        </div>
+      </section>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-2 min-[1440px]:grid-cols-3">
+      <div className="page-pad container-academy academy-body">
+        {/* All ten review modules */}
+        <section className="min-w-0" aria-labelledby="dash-modules">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="dash-modules">Review modules</h2>
+            <Link to="/academy/review" className="text-link">Open Quick Review</Link>
+          </div>
+          <ol className="module-list">
+            {modules.map((m) => {
+              const st = stats.find((s) => s.moduleId === m.id);
+              return (
+                <li key={m.id}>
+                  <Link to={`/academy/review/${m.slug}`}>
+                    <span className="module-number tabular" aria-hidden>{m.number}</span>
+                    <span className="min-w-0 flex-1">
+                      <strong>{m.title}</strong>
+                      <span className="module-blurb">{m.blurb}</span>
+                    </span>
+                    {st?.pct != null && <span className="tabular module-score">{st.pct}%<span className="sr-only"> correct</span></span>}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <div className="academy-side">
         {/* Progress / weak topics */}
-        <section className="card min-w-0 p-4" aria-labelledby="dash-progress">
+        <section className="min-w-0" aria-labelledby="dash-progress">
           <div className="flex items-center justify-between gap-2">
-            <h2 id="dash-progress" className="text-[16px] font-semibold">Your progress</h2>
-            <Link to="/academy/progress" className="text-[14px] font-semibold">View progress</Link>
+            <h2 id="dash-progress">Your progress</h2>
+            <Link to="/academy/progress" className="text-link">View progress</Link>
           </div>
           {error ? (
             <p className="mt-3 flex gap-2 text-[14px] text-terra"><AlertTriangle size={16} aria-hidden className="mt-0.5" /> {error}</p>
@@ -159,31 +154,9 @@ export function AcademyDashboard() {
           )}
         </section>
 
-        {/* Module strip */}
-        <section className="card min-w-0 p-4" aria-labelledby="dash-modules">
-          <div className="flex items-center justify-between gap-2">
-            <h2 id="dash-modules" className="text-[16px] font-semibold">Review modules</h2>
-            <Link to="/academy/review" className="text-[14px] font-semibold">All</Link>
-          </div>
-          <ul className="mt-2 divide-y divide-[var(--line)]">
-            {modules.slice(0, 6).map((m) => {
-              const st = stats.find((s) => s.moduleId === m.id);
-              return (
-                <li key={m.id}>
-                  <Link to={`/academy/review/${m.slug}`} className="flex min-h-[44px] items-center gap-3 py-1.5 text-[14px] text-ink no-underline hover:no-underline">
-                    <span className="tabular grid h-7 w-7 shrink-0 place-items-center rounded-md bg-sage text-[13px] font-bold">{m.number}</span>
-                    <span className="min-w-0 flex-1 truncate font-medium">{m.title}</span>
-                    {st?.pct != null && <span className="tabular text-[13px] text-slate">{st.pct}%</span>}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
         {/* Updates + caveat */}
-        <section className="card min-w-0 p-4 lg:col-span-2 min-[1440px]:col-span-1" aria-labelledby="dash-updates">
-          <h2 id="dash-updates" className="flex items-center gap-2 text-[16px] font-semibold"><Sparkles size={18} className="text-teal" aria-hidden /> Updated notes</h2>
+        <section className="min-w-0" aria-labelledby="dash-updates">
+          <h2 id="dash-updates">Updated notes</h2>
           <ul className="mt-2 space-y-2.5 text-[14px]">
             <li><strong>FDA HT labeling (Nov 2025 / Feb 2026):</strong> CVD, breast cancer and dementia removed from the boxed warning. <Link to="/academy/review/systemic-hormone-therapy">Module 4</Link></li>
             <li><strong>Fezolinetant:</strong> hepatic boxed warning and monitoring schedule (Dec 2024). <Link to="/academy/review/nonhormone-therapy">Module 5</Link></li>
@@ -193,10 +166,7 @@ export function AcademyDashboard() {
           <p className="meta mt-3">Content release {formatDate(CONTENT_RELEASE)} · {plural(questions.length, 'practice item')}. Independent resource — not affiliated with The Menopause Society.</p>
         </section>
       </div>
-
-      <Link to="/academy/progress" className="mt-4 inline-flex items-center gap-2 text-[14px] font-semibold md:hidden">
-        <LineChart size={16} aria-hidden /> View progress
-      </Link>
+      </div>
     </div>
   );
 }

@@ -106,13 +106,55 @@ export function OfflineNotice() {
   );
 }
 
-/** PWA update prompt: shows when a new content/app version is cached. */
+/**
+ * Switch to the waiting version and reload. The reload runs once the new worker takes over,
+ * and after 4 seconds regardless, so a stalled browser never leaves the button looking frozen.
+ */
+let applying = false;
+function applyUpdate() {
+  if (applying) return;
+  applying = true;
+  let reloaded = false;
+  const reload = () => {
+    if (reloaded) return;
+    reloaded = true;
+    window.location.reload();
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', reload);
+  window.setTimeout(reload, 4000);
+  navigator.serviceWorker
+    .getRegistration()
+    .then((r) => (r?.waiting ? r.waiting.postMessage({ type: 'SKIP_WAITING' }) : reload()))
+    .catch(reload);
+}
+
+const APPLY_ON_OPEN_KEY = 'mc.updatedOnOpen';
+/** True only while the app is just opening, on a landing page, with nothing typed yet, and once per tab. */
+function canUpdateOnOpen() {
+  try {
+    const field = document.activeElement;
+    const typing = field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement;
+    return performance.now() < 10000 && ['/', '/academy'].includes(window.location.pathname) && !typing && !sessionStorage.getItem(APPLY_ON_OPEN_KEY);
+  } catch {
+    return false;
+  }
+}
+
+/** PWA update: applied by itself when the app has just been opened; otherwise the person chooses when. */
 export function UpdatePrompt() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],
-    offlineReady: [offlineReady, setOfflineReady],
-    updateServiceWorker
+    offlineReady: [offlineReady, setOfflineReady]
   } = useRegisterSW();
+  const [updating, setUpdating] = useState(false);
+
+  useEffect(() => {
+    if (!needRefresh || !canUpdateOnOpen()) return;
+    sessionStorage.setItem(APPLY_ON_OPEN_KEY, '1');
+    setUpdating(true);
+    applyUpdate();
+  }, [needRefresh]);
+
   if (!needRefresh && !offlineReady) return null;
   return (
     <div
@@ -120,24 +162,33 @@ export function UpdatePrompt() {
       className="no-print fixed left-1/2 z-50 w-[calc(100%-32px)] max-w-md -translate-x-1/2 rounded-xl border border-line bg-surface p-3 shadow-lg"
       style={{ bottom: 'calc(var(--bottom-nav-h) + var(--safe-bottom) + 12px)' }}
     >
-      <div className="flex items-center gap-3 text-[14px]">
-        <RefreshCw size={18} className="shrink-0 text-teal" aria-hidden />
-        <p className="flex-1">{needRefresh ? 'Updated content is available.' : 'Ready to work offline.'}</p>
-        {needRefresh && (
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => updateServiceWorker(true)}>
+      <div className="flex min-h-[36px] items-center gap-3 text-[14px]">
+        <RefreshCw size={18} className={`shrink-0 text-teal ${updating ? 'animate-spin' : ''}`} aria-hidden />
+        <p className="flex-1">{updating ? 'Updating. The page will reload in a moment.' : needRefresh ? 'Updated content is available.' : 'Ready to work offline.'}</p>
+        {needRefresh && !updating && (
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            onClick={() => {
+              setUpdating(true);
+              applyUpdate();
+            }}
+          >
             Update
           </button>
         )}
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={() => {
-            setNeedRefresh(false);
-            setOfflineReady(false);
-          }}
-        >
-          Close
-        </button>
+        {!updating && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={() => {
+              setNeedRefresh(false);
+              setOfflineReady(false);
+            }}
+          >
+            Close
+          </button>
+        )}
       </div>
     </div>
   );

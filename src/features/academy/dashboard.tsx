@@ -23,7 +23,7 @@ export function AcademyDashboard() {
   const lastModule = last ? modules.find((m) => m.slug === last.slug) : null;
   const active = loadActive();
   const verified = questions.filter((q) => q.status === 'verified').length;
-  const isNew = !loading && attempts.length === 0 && !last;
+  const isNew = !loading && attempts.length === 0 && !lastModule && !active;
   const weak = weakModuleIds(attempts).slice(0, 3);
   const stats = moduleStats(attempts);
   const answered = attempts.length;
@@ -31,6 +31,7 @@ export function AcademyDashboard() {
   const lastSession = sessions.find((s) => s.completedAt);
 
   const quickStart = async () => {
+    if (loadActive()) return navigate('/academy/practice/session');
     setStarting(true);
     const mode = verified >= 10 ? 'practice' : ALLOW_DEMO_MODE ? 'demo' : 'practice';
     const s = await createSession({ ...DEFAULT_CONFIG, mode, count: 10 }, attempts);
@@ -39,9 +40,9 @@ export function AcademyDashboard() {
   };
 
   const continueHref = active ? '/academy/practice/session' : lastModule ? `/academy/review/${lastModule.slug}` : `/academy/review/${modules[0].slug}`;
-  const continueTitle = active ? 'Resume your practice session' : lastModule ? `Continue: ${lastModule.title}` : 'Start with Module 1: Physiology & STRAW+10';
+  const continueTitle = active ? 'Resume practice' : lastModule ? `Continue: ${lastModule.title}` : 'Start with Module 1: Physiology & STRAW+10';
   const continueSub = active
-    ? `Question ${active.index + 1} of ${active.questionIds.length}`
+    ? `Question ${active.index + 1} of ${active.questionIds.length}${active.scored ? '' : ' · Unscored demo'}`
     : lastModule
       ? `Module ${lastModule.number} · last opened ${relativeDay(last!.at)}`
       : 'A one-minute review, then test yourself';
@@ -64,13 +65,15 @@ export function AcademyDashboard() {
               </span>
               <ArrowRight size={20} className="shrink-0" aria-hidden />
             </Link>
-            <button type="button" onClick={quickStart} disabled={starting} className="hero-secondary">
-              <ListChecks size={22} className="shrink-0" aria-hidden />
-              <span className="min-w-0 flex-1">
-                <strong>{starting ? 'Starting…' : 'Start 10 questions'}</strong>
-                <span>{verified >= 10 ? 'Mixed topics, tutor mode' : 'Demo set, unscored drafts'}</span>
-              </span>
-            </button>
+            {!active && (verified >= 10 || ALLOW_DEMO_MODE) && (
+              <button type="button" onClick={quickStart} disabled={starting || loading} className="hero-secondary">
+                <ListChecks size={22} className="shrink-0" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <strong>{starting ? 'Starting…' : 'Start 10 questions'}</strong>
+                  <span>{verified >= 10 ? 'Mixed topics, tutor mode' : 'Demo set, unscored drafts'}</span>
+                </span>
+              </button>
+            )}
           </div>
           <Link to="/academy/certification" className="hero-link">
             <CalendarClock size={18} className="shrink-0" aria-hidden /> Next exam window: {isCertificationStale() ? 'check the official site' : nextWindowText()}
@@ -117,12 +120,8 @@ export function AcademyDashboard() {
             <div className="mt-3 h-16 animate-pulse rounded-lg bg-sage" />
           ) : answered === 0 ? (
             <div className="mt-3 text-[14px] text-slate">
-              <p>No questions answered yet. Pick a starting point:</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Link to={`/academy/review/${modules[0].slug}`} className="chip">Read Module 1</Link>
-                <Link to="/academy/practice/setup" className="chip">Configure practice</Link>
-                <Link to="/academy/certification" className="chip">Check eligibility</Link>
-              </div>
+              <p>Your results will appear here after your first session.</p>
+              <Link to="/academy/practice/setup" className="chip mt-3">Set up practice</Link>
             </div>
           ) : (
             <>

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Printer, Copy, RotateCcw, Lock, Plus, Eye, Pencil, X } from 'lucide-react';
-import { topics, topicById } from '@/content';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { topics, topicById, faqById } from '@/content';
 import { visitQuestions, generalVisitQuestions } from '@/content/visitQuestions';
 import { safeLocal, VISIT_PREP_KEY } from '@/lib/storage';
-import { Callout } from '@/components/ui/primitives';
+import { Callout, PageTitle } from '@/components/ui/primitives';
 import { copyText, useToast } from '@/components/ui/Toast';
 import { TopicIcon } from '@/components/ui/Icon';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -20,9 +21,18 @@ const EMPTY: PrepState = { topics: [], symptoms: [], questions: [], custom: [], 
 /** Local-only visit preparation. Nothing is transmitted; data can be cleared at any time. */
 export function VisitPrepPage() {
   usePageTitle('Prepare for your visit');
-  const [s, setS] = useState<PrepState>(() => ({ ...EMPTY, ...safeLocal.get<PrepState>(VISIT_PREP_KEY, EMPTY) }));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const incoming = faqById[location.state?.addFaq]?.question;
+  const [s, setS] = useState<PrepState>(() => {
+    const saved = { ...EMPTY, ...safeLocal.get<PrepState>(VISIT_PREP_KEY, EMPTY) };
+    if (incoming && !saved.custom.includes(incoming) && !saved.questions.includes(incoming)) {
+      return { ...saved, custom: [...saved.custom, incoming] };
+    }
+    return saved;
+  });
   const [saveOk, setSaveOk] = useState(true);
-  const [mobileView, setMobileView] = useState<'edit' | 'preview'>('edit');
+  const [mobileView, setMobileView] = useState<'edit' | 'preview'>(incoming ? 'preview' : 'edit');
   const [customDraft, setCustomDraft] = useState('');
   const toast = useToast();
   const previewRef = useRef<HTMLDivElement>(null);
@@ -30,6 +40,14 @@ export function VisitPrepPage() {
   useEffect(() => {
     setSaveOk(safeLocal.set(VISIT_PREP_KEY, s));
   }, [s]);
+
+  const handled = useRef(false);
+  useEffect(() => {
+    if (!incoming || handled.current) return;
+    handled.current = true;
+    toast('Question included in your visit list');
+    navigate(location.pathname, { replace: true, state: null });
+  }, [incoming, location.pathname, navigate, toast]);
 
   const toggle = (key: 'topics' | 'symptoms' | 'questions', value: string) =>
     setS((p) => ({ ...p, [key]: p[key].includes(value) ? p[key].filter((x) => x !== value) : [...p[key], value] }));
@@ -54,9 +72,9 @@ export function VisitPrepPage() {
   return (
     <div className="page-pad container-patient pt-5 sm:pt-8 pb-28 lg:pb-8">
       <div className="no-print">
-        <p className="eyebrow">Patient guide</p>
-        <h1 className="mt-1 text-[24px] font-bold sm:text-[30px]">Prepare for your visit</h1>
-        <p className="mt-1 max-w-[62ch] text-slate">Pick what you want to talk about. We'll build a one-page list you can print, save as PDF, or copy.</p>
+        <PageTitle scene="listening" eyebrow="Patient guide" title="Prepare for your visit">
+          Pick what you want to talk about. We'll build a one-page list you can print, save as PDF, or copy.
+        </PageTitle>
         <div className="mt-3 flex items-start gap-2 rounded-xl bg-sage p-3 text-[14px]">
           <Lock size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden />
           <p>

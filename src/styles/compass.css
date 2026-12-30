@@ -38,12 +38,6 @@ header form button[type=submit] {min-height:44px!important}
 .hero-frame {position:absolute;inset:0;overflow:hidden;border-radius:20% 0 0 20% / 50% 0 0 50%}
 .hero-frame img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
 .hero-academy .hero-frame img {object-position:50% 3%}
-.hero-frame img:is([data-scene=kite],[data-scene=duet]) {object-position:50% 0}
-.hero-fade {animation:hero-fade 1.1s ease both}
-@keyframes hero-fade {from {opacity:0}}
-.hero-controls {position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
-.hero-controls button {display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#173d40d9;color:#fff}
-.hero-controls button:hover {background:#173d40}
 .hero-text {grid-area:1/1;align-self:center;padding:36px clamp(20px,3vw,48px) 36px var(--gutter)}
 .hero-patient .hero-text {padding-left:max(var(--gutter),calc((100vw - 1120px)/2 + var(--gutter)))}
 .hero h1 {font-size:clamp(38px,4.3vw,66px);line-height:1.04;letter-spacing:-.03em;color:inherit;text-wrap:balance}
@@ -110,7 +104,6 @@ header form button[type=submit] {min-height:44px!important}
  .hero-art {grid-area:auto;min-height:0;aspect-ratio:3/2;max-height:46vh;width:100%}
  .hero-academy .hero-art {aspect-ratio:1.3;max-height:36vh}
  .hero-frame {border-radius:0 0 50% 50% / 0 0 9% 9%}
- .hero-controls {right:10px;bottom:22px}
  .hero-text,.hero-patient .hero-text {grid-area:auto;padding:16px var(--gutter) 20px}
  .hero h1 {font-size:clamp(30px,8.6vw,42px)}
  .hero-lede {margin-top:8px;font-size:16px}
@@ -126,7 +119,7 @@ header form button[type=submit] {min-height:44px!important}
  .academy-body {padding-top:26px}
 }
 @media(max-width:480px){
- .hero-search form button[type=submit] {display:none}
+ .hero-search input {padding-inline:10px}
 }
 
 @media(max-width:760px) and (max-height:640px){
@@ -140,3 +133,38 @@ header form button[type=submit] {min-height:44px!important}
 :root[data-skin] .hero-search form>div {background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg)}
 :root[data-skin] .hero-search ul {background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg)}
 :root[data-skin] .hero-primary {background:var(--sk-accent);color:var(--sk-on-accent);border:1px solid var(--hero-line)}
+
+/* Phone audience navigation shares the masthead with the app controls. */
+@media(max-width:639px){
+ header a[aria-label="Menopause Compass home"]>span,.audience-row svg {display:none}
+ .audience-row a {padding:0 9px}
+ header>div:first-child {gap:3px;padding-inline:6px}
+ header>div:first-child>.ml-auto {gap:0}
+}
+@media(max-width:365px){
+ .audience-row a[aria-current] {display:none}
+ .audience-row svg {display:block}
+}
+.search-submit {display:inline-flex}
+.compass-filter {display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:16px;color:var(--ink)}
+@media(min-width:640px){.compass-filter {width:auto;min-width:210px}}
+
+@media(max-width:480px){
+ .search-submit {padding-inline:11px;font-size:14px}
+ main form[role=search]>div>svg {display:none}
+ main form[role=search] input {font-size:16px}
+}
+
+/* Keep section pages compact enough to reach the first task on a phone. */
+.section-cover {display:grid;grid-template-columns:minmax(0,1fr) min(34%,300px);align-items:stretch;overflow:hidden;border-radius:20px;background:var(--sage)}
+.section-cover>div {align-self:center;padding:clamp(16px,2.1vw,30px)}
+.section-cover h1 {font:400 clamp(29px,3vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.section-cover img {height:100%;width:100%;min-height:140px;max-height:178px;object-fit:cover;object-position:50% 24%;border-radius:32% 0 0 32% / 75% 0 0 75%}
+@media(max-width:640px) {
+ .section-cover {grid-template-columns:minmax(0,1fr) 34%;border-radius:14px}
+ .section-cover>div {padding:14px 10px 14px 14px}
+ .section-cover h1 {font-size:clamp(23px,6vw,29px)}
+ .section-cover img {min-height:108px;max-height:none;height:100%;border-radius:22% 0 0 22% / 50% 0 0 50%}
+ .section-cover>div>div>.text-slate {font-size:14px;line-height:1.4}
+ .section-cover .eyebrow {font-size:11px;letter-spacing:.07em}
+}

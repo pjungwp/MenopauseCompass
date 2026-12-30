@@ -61,7 +61,7 @@ export function ProgressPage() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <PageTitle eyebrow="MSCP Academy" title="Progress" />
+      <PageTitle scene="tennis" eyebrow="MSCP Academy" title="Progress" />
       <p className="mt-2 flex items-start gap-2 text-[14px] text-slate">
         <Lock size={15} className="mt-0.5 shrink-0" aria-hidden /> Stored only in this browser (IndexedDB). No account, no cloud copy. Export to move between devices.
       </p>

@@ -37,6 +37,7 @@ export function PracticeSetupPage() {
   const set = <K extends keyof SessionConfig>(k: K, v: SessionConfig[K]) => setConfig((c) => ({ ...c, [k]: v }));
 
   const start = async () => {
+    if (loadActive() && !window.confirm('Replace your unfinished practice session with a new one?')) return;
     setStarting(true);
     setError(null);
     const s = await createSession({ ...config, timed: config.mode === 'timed' || config.timed }, attempts);
@@ -57,7 +58,7 @@ export function PracticeSetupPage() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <PageTitle eyebrow="MSCP Academy · Practice" title="Set up a practice session">
+      <PageTitle scene="exam" eyebrow="MSCP Academy · Practice" title="Set up a practice session">
         Progress is saved only on this device.
       </PageTitle>
 
@@ -69,7 +70,7 @@ export function PracticeSetupPage() {
                 Question {resumable.index + 1} of {resumable.questionIds.length} · {modeLabel(resumable.config.mode)}
               </span>
               <Link to="/academy/practice/session" className="btn btn-primary btn-sm">Resume</Link>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => { clearActive(); window.location.reload(); }}>Discard</button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => { if (window.confirm('Discard this unfinished session?')) { clearActive(); window.location.reload(); } }}>Discard</button>
             </div>
           </Callout>
         </div>

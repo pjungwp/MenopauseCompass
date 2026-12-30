@@ -31,7 +31,7 @@ export function ReviewIndexPage() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <PageTitle eyebrow="MSCP Academy" title="Quick Review" />
+      <PageTitle scene="flashcards" eyebrow="MSCP Academy" title="Quick Review" />
 
       {/* One-row toolbar: search + category filters */}
       <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-center">
@@ -57,11 +57,10 @@ export function ReviewIndexPage() {
           />
         </form>
         {!q && (
-          <div className="scroll-x-chips" role="group" aria-label="Filter by category">
-            {categories.map((c) => (
-              <button key={c} type="button" className="chip" aria-pressed={cat === c} onClick={() => setCat(c)}>{c}</button>
-            ))}
-          </div>
+          <select className="compass-filter" aria-label="Filter by category" value={cat}
+            onChange={(event) => setCat(event.target.value as typeof cat)}>
+            {categories.map((c) => <option key={c} value={c}>{c === 'All' ? 'All categories' : c}</option>)}
+          </select>
         )}
       </div>
 

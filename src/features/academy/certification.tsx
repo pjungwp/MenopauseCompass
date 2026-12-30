@@ -44,7 +44,7 @@ export function CertificationPage() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <PageTitle eyebrow="MSCP Academy" title="Certification path" />
+      <PageTitle scene="consult" eyebrow="MSCP Academy" title="Certification path" />
       <div className="mt-3 flex items-start gap-2 rounded-xl bg-lavender px-3 py-2.5 text-[14px]">
         <ShieldAlert size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden />
         <p>

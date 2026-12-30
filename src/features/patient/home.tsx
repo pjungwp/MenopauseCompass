@@ -34,7 +34,7 @@ export function HomePage() {
           <h1 id="home-h">Menopause, in plain language.</h1>
           <p className="hero-lede">Find answers about symptoms, treatment options and what to ask at your next visit.</p>
           <div className="hero-search">
-            <SearchBox label="Ask a menopause question" placeholder="Search a topic or question"
+            <SearchBox label="Ask a menopause question" placeholder="Symptoms or topics"
               suggest={patientSuggest} submitPath={(q) => `/learn/search?q=${encodeURIComponent(q)}`}
               emptySuggestions={commonTopicSuggestions} />
           </div>

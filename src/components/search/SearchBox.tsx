@@ -133,7 +133,7 @@ export function SearchBox({
               <X size={18} aria-hidden />
             </button>
           )}
-          <button type="submit" className="btn btn-primary mr-1.5 hidden !min-h-[40px] sm:inline-flex">
+          <button type="submit" className="btn btn-primary search-submit mr-1.5 !min-h-[40px]">
             Search
           </button>
         </div>

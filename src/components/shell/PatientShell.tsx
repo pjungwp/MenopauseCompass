@@ -26,6 +26,7 @@ export function PatientShell() {
       <header className="no-print sticky top-0 z-40 border-b border-line backdrop-blur" style={{ background: 'rgba(245,241,234,0.96)' }}>
         <div className="page-pad mx-auto flex h-[var(--header-h)] max-w-[1120px] items-center gap-3">
           <Logo />
+          <div className="audience-row sm:hidden"><AudienceToggle current="patient" /></div>
           <nav aria-label="Patient guide" className="ml-4 hidden items-center gap-1 lg:flex">
             {links.map((l) => (
               <NavLink
@@ -46,7 +47,7 @@ export function PatientShell() {
               <AudienceToggle current="patient" />
             </div>
             {loc.pathname !== '/' && (
-              <Link to="/learn/search" className="grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-sage lg:hidden" aria-label="Search questions">
+              <Link to="/learn/search" className="grid h-11 w-11 place-items-center rounded-lg text-ink hover:bg-sage max-[440px]:hidden lg:hidden" aria-label="Search questions">
                 <Search size={20} aria-hidden />
               </Link>
             )}
@@ -71,9 +72,6 @@ export function PatientShell() {
                 </NavLink>
               ))}
               <Link to="/about" className="flex min-h-[48px] items-center text-[16px] font-medium text-ink no-underline">About & sources</Link>
-              <div className="py-3 sm:hidden">
-                <AudienceToggle current="patient" />
-              </div>
             </nav>
           </div>
         )}

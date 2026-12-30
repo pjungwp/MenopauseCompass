@@ -4,111 +4,6 @@
 :root:not([data-skin]) header {background:#fffdf8f7!important}
 :root:not([data-skin]) a[aria-label="Menopause Compass home"] span span {color:var(--terra)}
 header nav a,header button,header a {min-height:44px}
-.compass-home {padding-top:clamp(22px,3.5vw,50px)}
-.guide-hero {display:grid;grid-template-columns:1.08fr 1fr;column-gap:5%;align-items:center}
-.guide-hero>* ,.guide-start>* {min-width:0}
-.guide-picture {width:100%;height:auto;aspect-ratio:1.38;object-fit:cover;object-position:50% 34%;border-radius:50% 50% 22px 22px / 64% 64% 22px 22px;grid-area:1/2/3/3}
-.guide-intro {align-self:end}
-.guide-search {margin-top:22px;align-self:start}
-.guide-search form>div {border-radius:16px;min-height:58px;border-color:var(--teal);box-shadow:0 4px 16px #133c3610}
-.guide-search form button {min-height:44px!important}
-.guide-search form button[type=submit] {display:inline-flex;border-radius:11px}
-.guide-search input {font-size:16px}
-.guide-search li[role=option] {min-height:44px}
-.guide-intro .eyebrow,.study-intro .eyebrow {display:flex;align-items:center;gap:11px;letter-spacing:.16em;color:var(--teal);font-weight:700}
-.guide-intro .eyebrow:before,.study-intro .eyebrow:before {content:'';width:30px;border-top:2px solid var(--terra-ui)}
-.guide-hero h1,.study-intro h1 {font:400 clamp(44px,5.1vw,65px)/1.01 Georgia,serif;letter-spacing:-.054em;margin:14px 0}
-.guide-hero em {display:block;color:var(--terra)}
-.guide-caption {font-size:17px;line-height:1.48;color:var(--slate);max-width:46ch}
-.visit-link,.all-topics {display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:650;min-height:44px}
-.visit-link {margin-top:12px}
-.topic-art {width:68px;aspect-ratio:1;display:block;background-size:300% 200%;flex:none;border-radius:14px;align-self:center}
-.visit-link .topic-art {width:38px}
-.guide-topics {margin-top:32px}
-.compass-home h2 {font:400 32px/1.2 Georgia,serif;letter-spacing:-.035em}
-.topic-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:12px}
-.topic-choice {display:flex;align-items:center;gap:14px;padding:17px 14px;height:100%}
-.topic-choice strong {display:block;font-size:16px;line-height:1.32;font-weight:650}
-.topic-choice>svg {display:none;flex:none;margin-left:auto;color:var(--teal)}
-.topic-blurb {display:block;font-size:14px;line-height:1.42;margin-top:5px;color:var(--slate)}
-:root:not([data-skin]) .topic-art {mix-blend-mode:multiply}
-:root:not([data-skin]) .topic-choice {background:#fffdf9}
-:root:not([data-skin]) .topic-choice:hover {background:#f1f6ec}
-.guide-list .topic-choice,.guide-list .topic-choices {border:0;background:none;margin:0;gap:0}
-.guide-list .topic-choice {border-radius:0;border-top:1px solid var(--line);gap:16px;padding:9px 4px}
-.guide-list .topic-choice>svg {display:block}
-.guide-list .topic-art {width:52px}
-.guide-list .topic-choices {grid-template-columns:1fr;margin-top:8px}
-.guide-list .topic-blurb {display:none}
-.guide-list .guide-hero {display:flex;flex-direction:column;align-items:stretch}
-.guide-list .guide-search,.guide-list .guide-intro {width:100%}
-.guide-list .guide-picture {order:-1;aspect-ratio:2.65;border-radius:26px;object-position:50% 30%;margin-bottom:22px}
-.guide-list h1 {font-size:clamp(37px,4.1vw,54px)}
-.guide-list em {display:inline}
-.guide-list .guide-topics {margin-top:0}
-.guide-list .guide-start {display:grid;grid-template-columns:1.16fr 1fr;gap:6%}
-.study-intro {display:flex;align-items:center;justify-content:space-between;background:var(--sage);padding:20px 4%;gap:14px;border-radius:22px}
-.study-intro img {width:clamp(140px,23%,250px);aspect-ratio:1.35;object-fit:cover;object-position:50% 30%;border-radius:100px 100px 18px 18px}
-.study-intro h1 {font-size:clamp(38px,4vw,56px)}
-.study-actions .card-link {border-radius:18px}
-.study-actions button {background:var(--terra-soft)}
-@media(max-width:960px){
- .topic-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
- .guide-hero {column-gap:3%}
- .guide-picture {aspect-ratio:1.1}
- .guide-caption {font-size:16px}
- .guide-list .guide-start {gap:4%}
- .guide-list .guide-picture {aspect-ratio:2}
-}
-@media(max-width:720px){
- .guide-hero {grid-template-columns:minmax(0,1fr) 32%;gap:14px 8px}
- .guide-picture {grid-area:1/2;width:100%;border-radius:60px 60px 14px 14px;aspect-ratio:1.08}
- .guide-intro {align-self:center}
- .guide-hero h1,.guide-list h1 {font-size:clamp(29px,6vw,42px);margin:10px 0 0}
- .guide-hero .eyebrow {font-size:11px;letter-spacing:.1em}
- .guide-caption {display:none}
- .guide-search {grid-column:1/-1;margin-top:0}
- .guide-topics {margin-top:18px}
- .guide-list .guide-start {display:block}
- .guide-list .guide-picture {aspect-ratio:3;margin-bottom:0;border-radius:18px}
- .guide-list .guide-topics {margin-top:12px}
- .guide-grid .topic-choice {flex-direction:column;align-items:flex-start;gap:6px;padding:12px}
- .guide-grid .topic-art {align-self:flex-start;width:54px}
- .guide-grid .visit-link .topic-art {width:38px}
- .topic-blurb {display:none}
- .topic-choices {gap:9px;margin-top:6px}
- .compass-home h2 {font-size:26px}
- .study-intro {padding:16px}
- .study-intro img {width:28%;aspect-ratio:.8}
- .study-intro h1 {font-size:32px}
- .study-intro .eyebrow {letter-spacing:.04em;font-size:11px}
-}
-@media(max-width:480px){
- .guide-search form button[type=submit]{display:none}
- .guide-search form>div {min-height:52px}
- .guide-search input {padding:0 8px}
- .guide-hero h1 {font-size:clamp(27px,7.25vw,34px)}
- .guide-grid .topic-choice strong {font-size:15px}
- .all-topics {font-size:14px;gap:4px}
-}
-/* Keep the primary study action in view even with the review banner. */
-.study-intro {padding:10px 24px}
-.study-intro h1 {font-size:38px;margin:4px 0}
-.study-intro img {width:112px;aspect-ratio:1;object-position:center;border-radius:50% 50% 12px 12px}
-@media(max-width:760px){
- .study-intro {padding:10px 12px;gap:6px}
- .study-intro img {width:23%}
- .study-intro h1 {font-size:clamp(23px,6.8vw,30px)}
- .study-intro .eyebrow {display:none}
- .study-intro .meta {font-size:13px}
-}
-@media(max-width:480px){
- .compass-home {padding-top:14px}
- .guide-grid .guide-picture {height:76px;object-position:50% 25%}
- .guide-grid .guide-hero {row-gap:10px}
- .guide-grid .eyebrow {display:none}
- .guide-grid .guide-hero h1 {margin:0}
-}
 @media(min-width:768px) and (max-width:1150px) {
  header button[aria-label="Download the app"] span,header button[aria-label="Share this page"] span{display:none}
 }
@@ -133,15 +28,143 @@ header form button[type=submit] {min-height:44px!important}
  [data-audience="academy"] header form button[type=submit]{display:none}
  [data-audience="academy"] header .ml-4 {margin-left:0}
 }
-@media(min-width:761px) {
- .container-academy:has(.study-intro) {padding-top:12px}
- .study-intro {padding-block:6px}
- .study-actions {margin-top:12px}
+.topic-art {width:60px;aspect-ratio:1;display:block;background-size:300% 200%;flex:none;border-radius:14px}
+:root:not([data-skin]) .topic-art {mix-blend-mode:multiply}
+
+/* ---- Landing hero: a dark panel and a large painting that share one curved edge ---- */
+.hero {--hero-bg:#173d40;--hero-fg:#fff;--hero-sub:#d5e4e0;--hero-line:#ffffff4d;
+  position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);background:var(--hero-bg);color:var(--hero-fg)}
+.hero-art {grid-area:1/2;position:relative;min-height:clamp(420px,66vh,680px)}
+.hero-frame {position:absolute;inset:0;overflow:hidden;border-radius:20% 0 0 20% / 50% 0 0 50%}
+.hero-frame img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 16%}
+.hero-academy .hero-frame img {object-position:50% 3%}
+.hero-text {grid-area:1/1;align-self:center;padding:36px clamp(20px,3vw,48px) 36px var(--gutter)}
+.hero-patient .hero-text {padding-left:max(var(--gutter),calc((100vw - 1120px)/2 + var(--gutter)))}
+.hero h1 {font-size:clamp(38px,4.3vw,66px);line-height:1.04;letter-spacing:-.03em;color:inherit;text-wrap:balance}
+.hero-lede {margin-top:16px;font-size:18px;line-height:1.5;color:var(--hero-sub);max-width:44ch}
+.hero-search {margin-top:26px;max-width:560px;color:var(--ink)}
+.hero-search form>div {min-height:58px;border-radius:14px}
+.hero-link {display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font-size:16px;font-weight:600;color:inherit}
+.hero :focus-visible {outline-color:var(--hero-fg)}
+.hero-search :focus-visible {outline-color:var(--teal)}
+.hero-actions {display:grid;gap:10px;margin-top:24px;max-width:520px}
+.hero-actions>* {display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 18px;border-radius:14px;text-align:left;text-decoration:none!important}
+.hero-actions strong {display:block;font-size:17px;line-height:1.3;font-weight:650}
+.hero-actions strong+span {display:block;font-size:14px;opacity:.85}
+.hero-primary {background:#fff;color:#173d40}
+.hero-primary:hover {background:#e5efeb}
+.hero-secondary {border:1px solid var(--hero-line)}
+.hero-secondary:hover {border-color:var(--hero-fg)}
+
+/* ---- Landing sections ---- */
+:root:not([data-skin]) .compass-landing :is(h1,h2) {font-family:Georgia,serif;font-weight:400}
+.compass-landing h2 {font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.text-link {display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+.topic-groups {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:48px}
+.topic-groups ul {margin-top:12px}
+.topic-row {display:flex;align-items:center;gap:14px;min-height:84px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none!important}
+.topic-row strong {display:block;font-size:17px;line-height:1.3;font-weight:650}
+.topic-row:hover strong {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.topic-blurb {display:block;margin-top:3px;font-size:14px;line-height:1.42;color:var(--slate)}
+.care-now {display:flex;gap:12px;margin-top:32px;padding:16px 18px;border-left:4px solid var(--terra-ui);background:var(--terra-soft);font-size:16px}
+.landing-split {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;margin-top:52px;align-items:start}
+.question-list {margin-top:12px}
+.question-list a {display:block;padding:15px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none!important}
+.question-list strong {display:block;font-size:17px;line-height:1.35;font-weight:650}
+.question-list a:hover strong {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.question-list strong+span {margin-top:4px;font-size:15px;color:var(--slate)}
+.visit-card {display:block;overflow:hidden;border-radius:18px;background:var(--sage);color:inherit;text-decoration:none!important}
+.visit-card img {display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;object-position:50% 15%}
+.visit-card-text {display:block;padding:18px 20px 20px;font-size:15px}
+.visit-card strong {display:block;margin-bottom:4px;font:400 24px/1.2 Georgia,serif}
+.visit-card:hover strong {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.clinician-link {display:flex;align-items:center;gap:12px;margin-top:44px;padding:14px 0;min-height:44px;border-top:1px solid var(--line);color:inherit;font-size:15px}
+
+.academy-body {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:48px;padding-top:36px}
+.academy-side {display:grid;gap:36px;align-content:start}
+.module-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;margin-top:8px}
+.module-list a {display:flex;align-items:center;gap:14px;height:100%;min-height:76px;padding:10px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none!important}
+.module-list strong {display:block;font-size:16px;line-height:1.3;font-weight:650}
+.module-list a:hover strong {color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.module-number {flex:none;width:34px;text-align:center;font:400 28px/1 Georgia,serif;color:var(--teal)}
+.module-blurb {display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--slate)}
+.module-score {font-size:15px;font-weight:650}
+
+@media(max-width:1200px){
+ .academy-body {grid-template-columns:1fr;gap:40px}
+ .academy-side {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.guide-list .guide-picture {aspect-ratio:1.85;object-position:50% 30%}
-@media(max-width:720px) {
- .guide-list .guide-picture {aspect-ratio:2.25}
+@media(max-width:960px){
+ .topic-groups {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-lede {font-size:17px}
 }
-.guide-picture[src$="swimming.webp"] {object-position:25% 20%}
-.guide-picture[src$="dancing.webp"] {object-position:50% 5%}
-.guide-picture[src$="pottery.webp"] {object-position:50% 18%}
+/* Phones: the whole painting sits on top at full width, words below it */
+@media(max-width:760px){
+ .hero {grid-template-columns:minmax(0,1fr)}
+ .hero-art {grid-area:auto;min-height:0;aspect-ratio:3/2;max-height:46vh;width:100%}
+ .hero-academy .hero-art {aspect-ratio:1.3;max-height:36vh}
+ .hero-frame {border-radius:0 0 50% 50% / 0 0 9% 9%}
+ .hero-text,.hero-patient .hero-text {grid-area:auto;padding:16px var(--gutter) 20px}
+ .hero h1 {font-size:clamp(30px,8.6vw,42px)}
+ .hero-lede {margin-top:8px;font-size:16px}
+ .hero-search {margin-top:16px}
+ .hero-search form>div {min-height:54px}
+ .hero-link {margin-top:8px}
+ .hero-actions {margin-top:16px}
+ .topic-groups {grid-template-columns:minmax(0,1fr);gap:28px;margin-top:30px}
+ .topic-row {min-height:72px;padding:6px 0}
+ .landing-split {grid-template-columns:minmax(0,1fr);gap:32px;margin-top:38px}
+ .compass-landing h2 {font-size:26px}
+ .academy-side,.module-list {grid-template-columns:minmax(0,1fr)}
+ .academy-body {padding-top:26px}
+}
+@media(max-width:480px){
+ .hero-search input {padding-inline:10px}
+}
+
+@media(max-width:760px) and (max-height:640px){
+ .hero-academy .hero-art {max-height:23vh}
+ .hero-academy .hero-lede {display:none}
+}
+
+/* ---- Shared Looks: the hero takes the header colors of the chosen skin ---- */
+:root[data-skin] .hero {--hero-bg:linear-gradient(120deg,var(--sk-hdr-1),var(--sk-hdr-2)),var(--sk-bg);--hero-fg:var(--sk-hdr-ink);--hero-sub:var(--sk-hdr-ink);--hero-line:color-mix(in srgb,var(--sk-hdr-ink) 45%,transparent);border-radius:var(--sk-radius) var(--sk-radius) 0 0}
+:root[data-skin] .hero-patient .hero-text {padding-left:var(--gutter)}
+:root[data-skin] .hero-search form>div {background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg)}
+:root[data-skin] .hero-search ul {background:linear-gradient(var(--sk-surface),var(--sk-surface)),var(--sk-bg)}
+:root[data-skin] .hero-primary {background:var(--sk-accent);color:var(--sk-on-accent);border:1px solid var(--hero-line)}
+
+/* Phone audience navigation shares the masthead with the app controls. */
+@media(max-width:639px){
+ header a[aria-label="Menopause Compass home"]>span,.audience-row svg {display:none}
+ .audience-row a {padding:0 9px}
+ header>div:first-child {gap:3px;padding-inline:6px}
+ header>div:first-child>.ml-auto {gap:0}
+}
+@media(max-width:365px){
+ .audience-row a[aria-current] {display:none}
+ .audience-row svg {display:block}
+}
+.search-submit {display:inline-flex}
+.compass-filter {display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:16px;color:var(--ink)}
+@media(min-width:640px){.compass-filter {width:auto;min-width:210px}}
+
+@media(max-width:480px){
+ .search-submit {padding-inline:11px;font-size:14px}
+ main form[role=search]>div>svg {display:none}
+ main form[role=search] input {font-size:16px}
+}
+
+/* Keep section pages compact enough to reach the first task on a phone. */
+.section-cover {display:grid;grid-template-columns:minmax(0,1fr) min(34%,300px);align-items:stretch;overflow:hidden;border-radius:20px;background:var(--sage)}
+.section-cover>div {align-self:center;padding:clamp(16px,2.1vw,30px)}
+.section-cover h1 {font:400 clamp(29px,3vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+.section-cover img {height:100%;width:100%;min-height:140px;max-height:178px;object-fit:cover;object-position:50% 24%;border-radius:32% 0 0 32% / 75% 0 0 75%}
+@media(max-width:640px) {
+ .section-cover {grid-template-columns:minmax(0,1fr) 34%;border-radius:14px}
+ .section-cover>div {padding:14px 10px 14px 14px}
+ .section-cover h1 {font-size:clamp(23px,6vw,29px)}
+ .section-cover img {min-height:108px;max-height:none;height:100%;border-radius:22% 0 0 22% / 50% 0 0 50%}
+ .section-cover>div>div>.text-slate {font-size:14px;line-height:1.4}
+ .section-cover .eyebrow {font-size:11px;letter-spacing:.07em}
+}

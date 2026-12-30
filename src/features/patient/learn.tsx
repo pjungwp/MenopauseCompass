@@ -1,13 +1,13 @@
 import { TopicArt } from './TopicArt';
 import { useMemo } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Copy, ClipboardList, Lightbulb, Siren, Share2 } from 'lucide-react';
 import { faqs, topics, topicBySlug, faqBySlug, faqById, topicById, factById } from '@/content';
 import type { FAQ } from '@/content';
 import { SearchBox } from '@/components/search/SearchBox';
 import { searchPatient, synonymHint } from '@/lib/search';
 import { TopicIcon } from '@/components/ui/Icon';
-import { Accordion, Callout, EmptyState } from '@/components/ui/primitives';
+import { Accordion, Callout, EmptyState, PageTitle } from '@/components/ui/primitives';
 import { EvidenceBadge, SourceBlock } from '@/components/source/SourceLabel';
 import { copyText, useToast } from '@/components/ui/Toast';
 import { usePageTitle } from '@/lib/usePageTitle';
@@ -19,13 +19,12 @@ export function LearnDashboard() {
   usePageTitle('Topics');
   return (
     <div className="page-pad container-patient pt-6 sm:pt-8">
-      <p className="eyebrow">Patient guide</p>
-      <h1 className="mt-1 text-[24px] font-bold sm:text-[30px]">Menopause topics</h1>
+      <PageTitle scene="garden" eyebrow="Patient guide" title="Menopause topics" />
       <div className="mt-4 max-w-[720px]">
         <SearchBox
           size="md"
           label="Search questions"
-          placeholder="Search questions and topics"
+          placeholder="Questions or topics"
           suggest={patientSuggest}
           submitPath={(q) => `/learn/search?q=${encodeURIComponent(q)}`}
           emptySuggestions={commonTopicSuggestions}
@@ -81,7 +80,7 @@ export function PatientSearchPage() {
         <SearchBox
           size="md"
           label="Search questions"
-          placeholder="Search questions and topics"
+          placeholder="Questions or topics"
           initialQuery={q}
           suggest={patientSuggest}
           submitPath={(nq) => `/learn/search?q=${encodeURIComponent(nq)}`}
@@ -103,14 +102,13 @@ export function PatientSearchPage() {
           </div>
           {hint && <p className="meta mt-1">{hint}</p>}
           {resultTopicIds.length > 1 && (
-            <div className="scroll-x-chips mt-3" role="group" aria-label="Filter by topic">
-              <button type="button" className="chip" aria-pressed={!topicFilter} onClick={() => setTopic('')}>All</button>
+            <select className="compass-filter mt-3" aria-label="Filter by topic"
+              value={topicFilter} onChange={(event) => setTopic(event.target.value)}>
+              <option value="">All topics</option>
               {resultTopicIds.map((id) => (
-                <button key={id} type="button" className="chip" aria-pressed={topicFilter === id} onClick={() => setTopic(id)}>
-                  {topicById[id]?.title ?? id}
-                </button>
+                <option key={id} value={id}>{topicById[id]?.title ?? id}</option>
               ))}
-            </div>
+            </select>
           )}
 
           {filtered.length === 0 ? (
@@ -135,7 +133,7 @@ export function PatientSearchPage() {
             <ul className="mt-4 space-y-3">
               {filtered.map(({ doc }) => (
                 <li key={doc.kind + doc.id}>
-                  <Link to={doc.href} className="card-link block p-4">
+                  <Link to={doc.href} state={{ results: params.toString() }} className="card-link block p-4">
                     <span className="eyebrow">{doc.kind === 'topic' ? 'Topic' : 'Question'}</span>
                     <span className="mt-0.5 block text-[17px] font-semibold">{doc.title}</span>
                     <span className="mt-1 line-clamp-3 block text-[15px] text-slate">{doc.preview}</span>
@@ -156,8 +154,9 @@ export function PatientSearchPage() {
 function AllQuestions() {
   return (
     <div className="mt-5">
-      <h1 className="text-[22px] font-bold sm:text-[28px]">Common questions</h1>
-      <p className="mt-1 text-slate">Short answers first. Tap a question for details, next steps and sources.</p>
+      <PageTitle scene="duet" eyebrow="Patient guide" title="Common questions">
+        Short answers first. Tap a question for details, next steps and sources.
+      </PageTitle>
       <div className="mt-5 space-y-6">
         {topics.map((t) => {
           const list = faqs.filter((f) => f.topicIds[0] === t.id);
@@ -170,7 +169,7 @@ function AllQuestions() {
               <ul className="mt-2 divide-y divide-[var(--line)] card">
                 {list.map((f) => (
                   <li key={f.id}>
-                    <Link to={`/learn/faq/${f.slug}`} className="flex min-h-[52px] items-center justify-between gap-3 px-4 py-3 text-[15px] font-medium text-ink no-underline hover:bg-sage hover:no-underline">
+                    <Link to={`/learn/faq/${f.slug}`} state={{ results: '' }} className="flex min-h-[52px] items-center justify-between gap-3 px-4 py-3 text-[15px] font-medium text-ink no-underline hover:bg-sage hover:no-underline">
                       {f.question}
                       <ArrowRight size={16} className="shrink-0 text-teal" aria-hidden />
                     </Link>
@@ -186,7 +185,15 @@ function AllQuestions() {
 }
 
 /* ───────────── /learn/topic/:slug ───────────── */
+function useResultsLink() {
+  const params = useLocation().state?.results;
+  return typeof params === 'string'
+    ? <BackLink to={params ? '/learn/search?' + params : '/learn/search'} label={params ? 'Search results' : 'All questions'} />
+    : null;
+}
+
 export function TopicPage() {
+  const resultsLink = useResultsLink();
   const { slug = '' } = useParams();
   const t = topicBySlug[slug];
   usePageTitle(t?.title ?? 'Topic not found');
@@ -203,7 +210,7 @@ export function TopicPage() {
 
   return (
     <div className="page-pad container-patient pt-4 sm:pt-6">
-      <BackLink to="/learn" label="All topics" />
+      {resultsLink ?? <BackLink to="/learn" label="All topics" />}
       <div className="mt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-10">
         <article className="min-w-0">
           <div className="flex items-center gap-3">
@@ -315,6 +322,7 @@ export function TopicPage() {
 
 /* ───────────── /learn/faq/:slug ───────────── */
 export function FaqPage() {
+  const resultsLink = useResultsLink();
   const { slug = '' } = useParams();
   const f = faqBySlug[slug];
   const toast = useToast();
@@ -340,7 +348,7 @@ export function FaqPage() {
 
   return (
     <div className="page-pad container-patient pt-4 sm:pt-6">
-      <BackLink to={topic ? `/learn/topic/${topic.slug}` : '/learn'} label={topic?.title ?? 'Topics'} />
+      {resultsLink ?? <BackLink to={topic ? `/learn/topic/${topic.slug}` : '/learn'} label={topic?.title ?? 'Topics'} />}
       <div className="mt-3 lg:grid lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
         <article className="min-w-0">
           <h1 className="text-[23px] font-bold leading-tight sm:text-[30px] text-balance">{f.question}</h1>
@@ -386,7 +394,7 @@ export function FaqPage() {
             <button type="button" className="btn btn-secondary" onClick={share}>
               {'share' in navigator ? <Share2 size={18} aria-hidden /> : <Copy size={18} aria-hidden />} Share this answer
             </button>
-            <Link to="/learn/visit-prep" className="btn btn-ghost"><ClipboardList size={18} aria-hidden /> Add to visit questions</Link>
+            <Link to="/learn/visit-prep" state={{ addFaq: f.id }} className="btn btn-ghost"><ClipboardList size={18} aria-hidden /> Add to visit questions</Link>
           </div>
           <p className="meta mt-2">Shared text contains only this general answer — nothing about you.</p>
           <div className="mt-8">

@@ -67,7 +67,7 @@ export function AIToolkitPage() {
 
   return (
     <div className="page-pad container-academy py-5 sm:py-6">
-      <PageTitle eyebrow="MSCP Academy" title="AI Toolkit">
+      <PageTitle scene="teaching" eyebrow="MSCP Academy" title="AI Toolkit">
         Copy-ready study prompts built on your PROVE concierge. Paste into any AI assistant.
       </PageTitle>
       <p className="mt-2 flex items-start gap-2 text-[13px] text-slate">

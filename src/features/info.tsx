@@ -92,7 +92,7 @@ export function AboutPage() {
   usePageTitle('About');
   return (
     <div className="page-pad mx-auto max-w-[900px] py-6 sm:py-8">
-      <PageTitle eyebrow="About" title="About Menopause Compass" />
+      <PageTitle scene="hiking" eyebrow="About" title="About Menopause Compass" />
       <div className="prose-c mt-4 space-y-4 text-[16px] leading-relaxed">
         <p>
           Menopause Compass has two parts: a <strong>Patient Guide</strong> with plain-language answers about menopause, and the <strong>MSCP Academy</strong>, an independent study resource for clinicians preparing for The Menopause Society Certified Practitioner exam.
@@ -121,7 +121,7 @@ export function PrivacyPage() {
   usePageTitle('Privacy');
   return (
     <div className="page-pad mx-auto max-w-[900px] py-6 sm:py-8">
-      <PageTitle eyebrow="Privacy" title="How your data is handled" />
+      <PageTitle scene="kite" eyebrow="Privacy" title="How your data is handled" />
       <div className="mt-4 space-y-4 text-[16px] leading-relaxed">
         <p className="rounded-xl bg-sage p-4"><strong>Short version:</strong> there are no accounts and we don't collect your health information. Anything you enter stays in your browser on your device.</p>
         <ul className="list-disc space-y-2 pl-5">

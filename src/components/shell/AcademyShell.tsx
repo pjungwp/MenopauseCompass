@@ -23,7 +23,7 @@ const bottom = [
   { to: '/academy', label: 'Home', icon: LayoutDashboard, end: true },
   { to: '/academy/review', label: 'Review', icon: BookOpenCheck },
   { to: '/academy/practice/setup', label: 'Practice', icon: ListChecks, match: '/academy/practice' },
-  { to: '/academy/ai-toolkit', label: 'AI', icon: Bot }
+  { to: '/academy/progress', label: 'Progress', icon: LineChart }
 ];
 
 const suggestAcademy = (q: string) =>
@@ -65,13 +65,14 @@ export function AcademyShell() {
       <header className="no-print sticky top-0 z-40 border-b border-line bg-surface">
         <div className="page-pad flex h-[var(--header-h)] items-center gap-3">
           <Logo compact />
+          {!inSession && (<div className="audience-row sm:hidden"><AudienceToggle current="academy" /></div>)}
           <Link to="/academy" className="hidden text-[16px] font-bold text-ink no-underline hover:no-underline sm:block">
             MSCP <span className="text-teal">Academy</span>
           </Link>
-          <span className="text-[16px] font-bold text-ink sm:hidden">Academy</span>
+          {inSession && <span className="text-[16px] font-bold text-ink sm:hidden">Academy</span>}
           {!inSession && (
             <div className="ml-4 hidden min-w-0 max-w-[460px] flex-1 md:block">
-              <SearchBox size="md" label="Search the academy" placeholder="Search topics, drugs, thresholds…" suggest={suggestAcademy} submitPath={(q) => `/academy/review?q=${encodeURIComponent(q)}`} />
+              <SearchBox size="md" label="Search the academy" placeholder="Search modules" suggest={suggestAcademy} submitPath={(q) => `/academy/review?q=${encodeURIComponent(q)}`} />
             </div>
           )}
           <div className="ml-auto flex items-center gap-2">
@@ -88,7 +89,7 @@ export function AcademyShell() {
         </div>
         {searchOpen && (
           <div className="page-pad border-t border-line py-2 md:hidden">
-            <SearchBox autoFocus size="md" label="Search the academy" placeholder="Search topics, drugs, thresholds…" suggest={suggestAcademy} submitPath={(q) => `/academy/review?q=${encodeURIComponent(q)}`} />
+            <SearchBox autoFocus size="md" label="Search the academy" placeholder="Search modules" suggest={suggestAcademy} submitPath={(q) => `/academy/review?q=${encodeURIComponent(q)}`} />
           </div>
         )}
       </header>
@@ -183,16 +184,13 @@ export function AcademyShell() {
           {moreOpen && (
             <div id="academy-more" className="absolute inset-x-0 bottom-full border-t border-line bg-surface shadow-lg">
               <ul className="page-pad py-2">
-                {[nav[1], nav[5], nav[6]].map((item) => (
+                {nav.filter(item => !bottom.some(tab => tab.to === item.to)).map((item) => (
                   <li key={item.to}>
                     <Link to={item.to} className="flex min-h-[48px] items-center gap-3 text-[16px] font-medium text-ink no-underline">
                       <item.icon size={20} aria-hidden className="text-teal" /> {item.label}
                     </Link>
                   </li>
                 ))}
-                <li className="py-3">
-                  <AudienceToggle current="academy" />
-                </li>
               </ul>
             </div>
           )}

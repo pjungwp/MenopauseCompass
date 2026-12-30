@@ -202,14 +202,29 @@ export function EmptyState({ title, children, action }: { title: string; childre
   );
 }
 
-export function PageTitle({ eyebrow, title, children, actions }: { eyebrow?: string; title: string; children?: ReactNode; actions?: ReactNode }) {
+type Scene = 'garden' | 'duet' | 'listening' | 'hiking' | 'kite' | 'flashcards' | 'exam' | 'teaching' | 'consult' | 'tennis';
+
+export function PageTitle({ eyebrow, title, children, actions, scene }: {
+  eyebrow?: string; title: string; children?: ReactNode; actions?: ReactNode; scene?: Scene;
+}) {
+  const heading = (
+    <div className="min-w-0">
+      {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
+      <h1 className="text-[22px] sm:text-[26px] lg:text-[28px] font-bold">{title}</h1>
+      {children && <div className="mt-1 text-slate text-[15px]">{children}</div>}
+    </div>
+  );
+  if (scene) {
+    return (
+      <div className="section-cover">
+        <div>{heading}{actions}</div>
+        <img className="no-print" alt="" src={`/art/${scene}.webp`} />
+      </div>
+    );
+  }
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0">
-        {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-        <h1 className="text-[22px] sm:text-[26px] lg:text-[28px] font-bold">{title}</h1>
-        {children && <div className="mt-1 text-slate text-[15px]">{children}</div>}
-      </div>
+      {heading}
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
   );

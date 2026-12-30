@@ -66,21 +66,13 @@ async def check_routes(browser):
             if w in (320, 390, 1440, 1920) and r in ("/", "/academy", "/learn/visit-prep", "/academy/review/osteoporosis-aging", "/learn/faq/is-hormone-therapy-safe", "/academy/practice/setup", "/academy/ai-toolkit"):
                 await page.screenshot(path=str(OUT / f"{w}x{h}_{slug(r)}.png"))
 
-        # First-viewport budgets
-        if (w, h) == (390, 844):
-            await page.goto(BASE + "/", wait_until="networkidle")
-            y = await page.evaluate("() => document.querySelector('input[type=search]').getBoundingClientRect().top")
-            if y > 170 + 46:  # allow one-line preview banner (~44px)
-                problems.append(f"[viewport] home search top at {y:.0f}px on 390x844 (budget ~170)")
-            await page.goto(BASE + "/academy", wait_until="networkidle")
-            y = await page.evaluate("() => document.querySelector('main a.card-link').getBoundingClientRect().top")
-            if y > 240 + 46:
-                problems.append(f"[viewport] academy continue card at {y:.0f}px on 390x844 (budget ~240)")
-        if (w, h) == (1440, 900):
-            await page.goto(BASE + "/academy", wait_until="networkidle")
-            y = await page.evaluate("() => document.querySelector('main a.card-link').getBoundingClientRect().top")
-            if y > 260:
-                problems.append(f"[viewport] academy dashboard content starts at {y:.0f}px on 1440x900 (budget 260)")
+        # First-viewport budgets: the hero painting leads, but search and the main study action must be fully visible without scrolling
+        for route, sel, name in (("/", "main input[type=search]", "home search"), ("/academy", "main .hero-primary", "academy continue button")):
+            await page.goto(BASE + route, wait_until="networkidle")
+            bottom = await page.evaluate("(s) => document.querySelector(s).getBoundingClientRect().bottom", sel)
+            limit = h - (64 if w < 768 and route == "/academy" else 0)  # phone bottom bar
+            if bottom > limit:
+                problems.append(f"[viewport] {name} ends at {bottom:.0f}px on {w}x{h} (limit {limit})")
         await ctx.close()
 
 

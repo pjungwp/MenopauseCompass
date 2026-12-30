@@ -31,7 +31,7 @@ export function AudienceToggle({ current }: { current: 'patient' | 'academy' }) 
   return (
     <nav aria-label="Audience" className="flex shrink-0 rounded-full border border-line-strong bg-surface p-0.5 text-[13px] font-semibold">
       <Link
-        to="/learn"
+        to="/"
         onClick={() => safeLocal.set(AUDIENCE_KEY, 'patient')}
         aria-current={current === 'patient' ? 'page' : undefined}
         className={`flex min-h-[36px] items-center gap-1.5 rounded-full px-3 no-underline hover:no-underline ${current === 'patient' ? 'bg-teal text-white' : 'text-ink hover:bg-sage'}`}
@@ -113,6 +113,11 @@ export function UpdatePrompt() {
     offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker
   } = useRegisterSW();
+  useEffect(() => {
+    if (needRefresh || !offlineReady) return;
+    const timer = window.setTimeout(() => setOfflineReady(false), 4500);
+    return () => window.clearTimeout(timer);
+  }, [needRefresh, offlineReady, setOfflineReady]);
   if (!needRefresh && !offlineReady) return null;
   return (
     <div

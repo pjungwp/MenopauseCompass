@@ -50,8 +50,6 @@ header nav a,header button,header a {min-height:44px}
 .study-intro {display:flex;align-items:center;justify-content:space-between;background:var(--sage);padding:20px 4%;gap:14px;border-radius:22px}
 .study-intro img {width:clamp(140px,23%,250px);aspect-ratio:1.35;object-fit:cover;object-position:50% 30%;border-radius:100px 100px 18px 18px}
 .study-intro h1 {font-size:clamp(38px,4vw,56px)}
-.study-actions .card-link {border-radius:18px}
-.study-actions button {background:var(--terra-soft)}
 @media(max-width:960px){
  .topic-choices {grid-template-columns:repeat(2,minmax(0,1fr))}
  .guide-hero {column-gap:3%}
@@ -84,7 +82,6 @@ header nav a,header button,header a {min-height:44px}
  .study-intro .eyebrow {letter-spacing:.04em;font-size:11px}
 }
 @media(max-width:480px){
- .guide-search form button[type=submit]{display:none}
  .guide-search form>div {min-height:52px}
  .guide-search input {padding:0 8px}
  .guide-hero h1 {font-size:clamp(27px,7.25vw,34px)}
@@ -136,7 +133,6 @@ header form button[type=submit] {min-height:44px!important}
 @media(min-width:761px) {
  .container-academy:has(.study-intro) {padding-top:12px}
  .study-intro {padding-block:6px}
- .study-actions {margin-top:12px}
 }
 .guide-list .guide-picture {aspect-ratio:1.85;object-position:50% 30%}
 @media(max-width:720px) {
@@ -145,3 +141,78 @@ header form button[type=submit] {min-height:44px!important}
 .guide-picture[src$="swimming.webp"] {object-position:25% 20%}
 .guide-picture[src$="dancing.webp"] {object-position:50% 5%}
 .guide-picture[src$="pottery.webp"] {object-position:50% 18%}
+
+/* Phone audience navigation shares the masthead with the app controls. */
+@media(max-width:639px){
+ header a[aria-label="Menopause Compass home"]>span,.audience-row svg {display:none}
+ .audience-row a {padding:0 9px}
+ header>div:first-child {gap:3px;padding-inline:6px}
+ header>div:first-child>.ml-auto {gap:0}
+}
+@media(max-width:365px){
+ .audience-row a[aria-current] {display:none}
+ .audience-row svg {display:block}
+}
+.search-submit {display:inline-flex}
+.guide-grid .guide-picture {aspect-ratio:1.7;border-radius:44% 44% 18px 18px / 60% 60% 18px 18px}
+.guide-grid .visit-link {background:var(--sage);border-radius:12px;padding:4px 14px 4px 6px}
+.guide-grid .topic-choice>svg {display:block}
+.guide-grid .topic-choice {gap:10px;padding:14px}
+.guide-grid .topic-art {max-width:54px}
+.guide-grid .topic-blurb {display:none}
+.guide-grid .guide-topics {margin-top:24px}
+.study-start.study-intro {display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:14px 4%;padding:18px 3%;align-items:center}
+.study-start.study-intro img {grid-area:1/2/3/3;width:100%;height:100%;max-height:184px;border-radius:50% 50% 16px 16px / 65% 65% 16px 16px;object-position:50% 32%}
+.study-next {display:flex;gap:12px;flex-wrap:wrap}
+.study-next>a,.study-next>button,.study-tools section>a {display:flex;align-items:center;gap:12px;font-weight:650;text-align:left;line-height:1.35}
+.study-next>a,.study-next>button {flex:1 1 215px;border-radius:14px;padding:16px;background:var(--surface);color:var(--ink)}
+.study-next .study-primary {background:var(--teal);color:white}
+.study-next svg,.study-tools svg {flex:none}
+.study-next span,.study-tools section>a span {flex:1}
+.study-next small,.study-tools section>a small {display:block;margin-top:4px;font-size:13px;font-weight:400}
+.study-next button small,.study-tools section>a small {color:var(--slate)}
+.study-next button:hover,.study-tools section>a:hover {background:var(--teal-soft)}
+.study-columns {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;margin-top:20px;align-items:start}
+.study-tools {grid-area:1/2;display:grid;gap:16px}
+.study-tools section:first-child,.study-notes {background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:18px}
+.study-tools section>a {padding:14px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.study-tools section>a:last-child {padding-bottom:0;border:0}
+.study-columns h2 {font:400 25px/1.2 Georgia,serif;letter-spacing:-.025em}
+.study-notes summary {cursor:pointer;font-weight:600}
+.study-notes summary svg {display:inline;margin-right:6px}
+@media(max-width:960px){
+ .study-start.study-intro {grid-template-columns:1fr 110px;padding:16px;gap:12px}
+ .study-start.study-intro img {grid-area:1/2;max-height:96px}
+ .study-next {grid-column:1/-1}
+ .study-columns {grid-template-columns:1fr;gap:14px;margin-top:14px}
+ .study-tools {grid-area:auto}
+ .study-tools section:first-child {padding:12px 16px}
+ .study-tools section>a {padding:11px 0}
+}
+@media(max-width:720px){
+ .guide-grid .guide-picture {height:auto;aspect-ratio:1.1}
+ .guide-grid .topic-choices {grid-template-columns:1fr;gap:0}
+ .guide-grid .topic-choice {flex-direction:row;align-items:center;background:transparent!important;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 0;gap:12px}
+ .guide-grid .topic-art {width:44px}
+ .guide-grid .guide-topics {margin-top:12px}
+ .guide-grid .visit-link {display:flex;margin-top:8px}
+ .visit-link svg {margin-left:auto}
+ .study-start.study-intro {grid-template-columns:minmax(0,1fr) 24%;padding:12px}
+ .study-start.study-intro img {max-height:84px}
+ .study-next {gap:8px}
+ .study-next>a,.study-next>button {padding:12px;gap:10px;font-size:15px}
+ .study-columns h2 {font-size:22px}
+ .study-columns section[aria-labelledby="dash-modules"]>div:first-child {flex-wrap:wrap}
+ .study-tools section>a small {font-size:13px}
+}
+@media(max-width:480px){
+ .search-submit {padding-inline:11px;font-size:14px}
+ .guide-search form>div>svg {display:none}
+ .guide-search input {padding-left:12px}
+ main form[role=search]>div>svg {display:none}
+ main form[role=search] input {font-size:16px}
+ .guide-grid .guide-picture {height:76px}
+}
+@media print{.audience-row{display:none}}
+.compass-filter {display:block;width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:16px;color:var(--ink)}
+@media(min-width:640px){.compass-filter {width:auto;min-width:210px}}

@@ -1,6 +1,6 @@
 import { RotatingArt } from '@/components/ui/RotatingArt';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Stethoscope, Siren } from 'lucide-react';
+import { ArrowRight, Siren } from 'lucide-react';
 import { faqs, topics, topicById } from '@/content';
 import { SearchBox, type Suggestion } from '@/components/search/SearchBox';
 import { suggestPatient, POPULAR_TOPIC_IDS } from '@/lib/search';
@@ -32,10 +32,10 @@ export function HomePage() {
           </div>
           <RotatingArt audience="patient" />
           <div className="guide-search">
-            <SearchBox label="Ask a menopause question" placeholder="Search a topic or question"
+            <SearchBox label="Ask a menopause question" placeholder="Symptoms or topics"
               suggest={patientSuggest} submitPath={(q) => `/learn/search?q=${encodeURIComponent(q)}`}
               emptySuggestions={commonTopicSuggestions} />
-            <Link to="/learn/visit-prep" className="visit-link"><TopicArt />Prepare for your visit <ArrowRight size={17} aria-hidden /></Link>
+            <Link to="/learn/visit-prep" className="visit-link"><TopicArt />Plan your visit <ArrowRight size={17} aria-hidden /></Link>
           </div>
         </section>
         <section className="guide-topics" aria-labelledby="topics-h">
@@ -54,7 +54,7 @@ export function HomePage() {
           </ul>
         </section>
       </div>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         {/* Popular questions */}
         <section aria-labelledby="pop-h" className="min-w-0">
           <h2 id="pop-h" className="text-[20px] font-semibold sm:text-[22px]">Popular questions</h2>
@@ -66,7 +66,7 @@ export function HomePage() {
                     <span className="text-[16px] font-semibold">{f.question}</span>
                     <ArrowRight size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden />
                   </span>
-                  <span className="mt-1 line-clamp-2 block text-[14px] text-slate">{f.conciseAnswer}</span>
+                  <span className="mt-1 hidden text-[14px] text-slate sm:line-clamp-2">{f.conciseAnswer}</span>
                 </Link>
               </li>
             ))}
@@ -74,16 +74,7 @@ export function HomePage() {
           <Link to="/learn/search" className="mt-3 inline-block text-[15px] font-semibold">Browse all questions</Link>
         </section>
 
-        <aside className="space-y-3 min-w-0">
-          <Link to="/academy" className="card-link flex items-start gap-3 p-4" style={{ background: 'var(--lavender)' }}>
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-surface text-teal">
-              <Stethoscope size={20} aria-hidden />
-            </span>
-            <span>
-              <span className="block text-[16px] font-semibold">For clinicians: MSCP Academy</span>
-              <span className="block text-[14px] text-slate">High-yield review, practice questions and AI study prompts.</span>
-            </span>
-          </Link>
+        <aside>
           <div className="flex gap-3 rounded-xl border p-4 text-[14px]" style={{ borderColor: 'var(--terra-ui)', background: 'var(--terra-soft)' }}>
             <Siren size={18} className="mt-0.5 shrink-0 text-terra" aria-hidden />
             <p>

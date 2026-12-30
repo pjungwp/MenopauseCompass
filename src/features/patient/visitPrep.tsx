@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Printer, Copy, RotateCcw, Lock, Plus, Eye, Pencil, X } from 'lucide-react';
-import { topics, topicById } from '@/content';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { topics, topicById, faqById } from '@/content';
 import { visitQuestions, generalVisitQuestions } from '@/content/visitQuestions';
 import { safeLocal, VISIT_PREP_KEY } from '@/lib/storage';
 import { Callout } from '@/components/ui/primitives';
@@ -20,9 +21,18 @@ const EMPTY: PrepState = { topics: [], symptoms: [], questions: [], custom: [], 
 /** Local-only visit preparation. Nothing is transmitted; data can be cleared at any time. */
 export function VisitPrepPage() {
   usePageTitle('Prepare for your visit');
-  const [s, setS] = useState<PrepState>(() => ({ ...EMPTY, ...safeLocal.get<PrepState>(VISIT_PREP_KEY, EMPTY) }));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const incoming = faqById[location.state?.addFaq]?.question;
+  const [s, setS] = useState<PrepState>(() => {
+    const saved = { ...EMPTY, ...safeLocal.get<PrepState>(VISIT_PREP_KEY, EMPTY) };
+    if (incoming && !saved.custom.includes(incoming) && !saved.questions.includes(incoming)) {
+      return { ...saved, custom: [...saved.custom, incoming] };
+    }
+    return saved;
+  });
   const [saveOk, setSaveOk] = useState(true);
-  const [mobileView, setMobileView] = useState<'edit' | 'preview'>('edit');
+  const [mobileView, setMobileView] = useState<'edit' | 'preview'>(incoming ? 'preview' : 'edit');
   const [customDraft, setCustomDraft] = useState('');
   const toast = useToast();
   const previewRef = useRef<HTMLDivElement>(null);
@@ -30,6 +40,14 @@ export function VisitPrepPage() {
   useEffect(() => {
     setSaveOk(safeLocal.set(VISIT_PREP_KEY, s));
   }, [s]);
+
+  const handled = useRef(false);
+  useEffect(() => {
+    if (!incoming || handled.current) return;
+    handled.current = true;
+    toast('Question included in your visit list');
+    navigate(location.pathname, { replace: true, state: null });
+  }, [incoming, location.pathname, navigate, toast]);
 
   const toggle = (key: 'topics' | 'symptoms' | 'questions', value: string) =>
     setS((p) => ({ ...p, [key]: p[key].includes(value) ? p[key].filter((x) => x !== value) : [...p[key], value] }));
